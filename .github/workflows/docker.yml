@@ -26,3 +26,9 @@ jobs:
           context: .
           push: true
           tags: yuleidya/hola-devops:latest
+
+      - name: Deploy automatico a Render
+        run: |
+          curl -X POST \
+          https://api.render.com/v1/services/srv-d9pb5b7avr4c73b91ma0/deploys \
+          -H "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}"
